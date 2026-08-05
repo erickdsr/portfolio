@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import {
   FaBoxOpen,
   FaBolt,
@@ -6,6 +6,8 @@ import {
   FaChartLine,
   FaChartPie,
   FaCheckCircle,
+  FaChevronLeft,
+  FaChevronRight,
   FaClipboardCheck,
   FaCodeBranch,
   FaCog,
@@ -32,7 +34,16 @@ import {
 } from 'react-icons/fa';
 import type { IconType } from 'react-icons';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import garageOsLogin from '../assets/projects/garageos-login.png';
+import garageOsCategorias from '../assets/garageos/Tela_Categorias.png';
+import garageOsClientes from '../assets/garageos/Tela_Clientes.png';
+import garageOsCompras from '../assets/garageos/Tela_Compras.png';
+import garageOsFornecedores from '../assets/garageos/Tela_Fornecedores.png';
+import garageOsFuncionarios from '../assets/garageos/Tela_Funcionarios.png';
+import garageOsHome from '../assets/garageos/Tela_Home.png';
+import garageOsLogin from '../assets/garageos/Tela_Login.png';
+import garageOsMovimentacoes from '../assets/garageos/Tela.Movimetacoes.png';
+import garageOsProdutos from '../assets/garageos/Tela_Produtos.png';
+import garageOsVendas from '../assets/garageos/Tela_Vendas.png';
 import ArchitectureFlowDiagram from '../components/diagrams/ArchitectureFlowDiagram';
 import DatabaseDiagram from '../components/diagrams/DatabaseDiagram';
 import { projects } from '../data/projects';
@@ -48,11 +59,80 @@ type TransitionState = {
     height: number;
   };
 };
+type PreviewScreen = {
+  label: string;
+  src: string;
+  alt: string;
+  description: string;
+};
 
 const repositoryUrls: Record<string, string> = {
   'Oficina-System': 'https://github.com/erickdsr/oficina-system',
   portfolio: 'https://github.com/erickdsr/portfolio',
 };
+
+const garageOsPreviewScreens: PreviewScreen[] = [
+  {
+    label: 'Login',
+    src: garageOsLogin,
+    alt: 'Tela de login do sistema GarageOS',
+    description: 'Autenticacao JWT com controle de acesso por perfis.',
+  },
+  {
+    label: 'Home',
+    src: garageOsHome,
+    alt: 'Tela inicial do sistema GarageOS',
+    description: 'Dashboard com indicadores operacionais e atalhos para os fluxos principais.',
+  },
+  {
+    label: 'Clientes',
+    src: garageOsClientes,
+    alt: 'Tela de clientes do sistema GarageOS',
+    description: 'Cadastro e gerenciamento da carteira de clientes da oficina.',
+  },
+  {
+    label: 'Funcionarios',
+    src: garageOsFuncionarios,
+    alt: 'Tela de funcionarios do sistema GarageOS',
+    description: 'Gestao de usuarios internos com dados funcionais e operacionais.',
+  },
+  {
+    label: 'Fornecedores',
+    src: garageOsFornecedores,
+    alt: 'Tela de fornecedores do sistema GarageOS',
+    description: 'Cadastro e acompanhamento dos parceiros que abastecem o estoque.',
+  },
+  {
+    label: 'Categorias',
+    src: garageOsCategorias,
+    alt: 'Tela de categorias do sistema GarageOS',
+    description: 'Organizacao do catalogo para manter produtos segmentados e faceis de localizar.',
+  },
+  {
+    label: 'Produtos',
+    src: garageOsProdutos,
+    alt: 'Tela de produtos do sistema GarageOS',
+    description: 'Gestao completa de catalogo, precos, categorias e dados de estoque.',
+  },
+  {
+    label: 'Compras',
+    src: garageOsCompras,
+    alt: 'Tela de compras do sistema GarageOS',
+    description: 'Fluxo de compras com registro de itens e entrada controlada no estoque.',
+  },
+  {
+    label: 'Vendas',
+    src: garageOsVendas,
+    alt: 'Tela de vendas do sistema GarageOS',
+    description: 'Processo de vendas com itens, formas de pagamento e baixa de estoque.',
+  },
+  {
+    label: 'Movimentacoes',
+    src: garageOsMovimentacoes,
+    alt: 'Tela de movimentacoes do sistema GarageOS',
+    description: 'Historico de entradas e saidas para rastrear cada alteracao no estoque.',
+  },
+];
 
 function ProjectDetails() {
   const { id } = useParams();
@@ -63,9 +143,49 @@ function ProjectDetails() {
   const [activeHighlightTab, setActiveHighlightTab] = useState<HighlightTabKey>('metrics');
   const [animationPhase, setAnimationPhase] = useState<'idle' | 'entering' | 'closing'>('idle');
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [activePreviewIndex, setActivePreviewIndex] = useState(0);
+  const [previewDirection, setPreviewDirection] = useState<'next' | 'previous'>('next');
+  const [loadedPreviewImages, setLoadedPreviewImages] = useState<Set<string>>(() => new Set());
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const touchStartX = useRef<number | null>(null);
   const transitionState = (location.state as TransitionState | null) ?? {};
   const project = projects.find((item) => item.id === id);
+  const activePreview = garageOsPreviewScreens[activePreviewIndex];
+
+  const handlePreviewStep = useCallback((direction: 'previous' | 'next') => {
+    setPreviewDirection(direction);
+    setActivePreviewIndex((currentIndex) => {
+      if (direction === 'previous') {
+        return currentIndex === 0 ? garageOsPreviewScreens.length - 1 : currentIndex - 1;
+      }
+
+      return currentIndex === garageOsPreviewScreens.length - 1 ? 0 : currentIndex + 1;
+    });
+  }, []);
+
+  const handlePreviewSelect = useCallback((index: number) => {
+    setPreviewDirection(index > activePreviewIndex ? 'next' : 'previous');
+    setActivePreviewIndex(index);
+  }, [activePreviewIndex]);
+
+  const handleTouchStart = (clientX: number) => {
+    touchStartX.current = clientX;
+  };
+
+  const handleTouchEnd = (clientX: number) => {
+    if (touchStartX.current === null) {
+      return;
+    }
+
+    const distance = touchStartX.current - clientX;
+    touchStartX.current = null;
+
+    if (Math.abs(distance) < 48) {
+      return;
+    }
+
+    handlePreviewStep(distance > 0 ? 'next' : 'previous');
+  };
 
   useEffect(() => {
     if (typeof window === 'undefined') {
@@ -101,26 +221,66 @@ function ProjectDetails() {
   }, [prefersReducedMotion, project, transitionState.originRect]);
 
   useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        if (previewOpen) {
+          setPreviewOpen(false);
+        }
+      }
+
+      if (event.key === 'ArrowLeft') {
+        handlePreviewStep('previous');
+      }
+
+      if (event.key === 'ArrowRight') {
+        handlePreviewStep('next');
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [handlePreviewStep, previewOpen]);
+
+  useEffect(() => {
     if (!previewOpen) {
       return;
     }
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setPreviewOpen(false);
-      }
-    };
-
     const previousOverflow = document.body.style.overflow;
 
     document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [previewOpen]);
+
+  useEffect(() => {
+    const preloadIndexes = [
+      activePreviewIndex,
+      activePreviewIndex === 0 ? garageOsPreviewScreens.length - 1 : activePreviewIndex - 1,
+      activePreviewIndex === garageOsPreviewScreens.length - 1 ? 0 : activePreviewIndex + 1,
+    ];
+
+    preloadIndexes.forEach((index) => {
+      const image = new Image();
+      image.src = garageOsPreviewScreens[index].src;
+      image.onload = () => {
+        setLoadedPreviewImages((currentImages) => {
+          if (currentImages.has(image.src)) {
+            return currentImages;
+          }
+
+          const nextImages = new Set(currentImages);
+          nextImages.add(image.src);
+          return nextImages;
+        });
+      };
+    });
+  }, [activePreviewIndex]);
 
   const handleBack = () => {
     if (!project || prefersReducedMotion) {
@@ -465,26 +625,84 @@ function ProjectDetails() {
               </div>
               <div className="preview-content">
                 <p className="preview-label">Preview do projeto</p>
-                <h3>GarageOS</h3>
-                <button
-                  type="button"
-                  className="project-preview"
-                  onClick={() => setPreviewOpen(true)}
-                  aria-label="Abrir preview da tela de login do GarageOS"
+                <div className="preview-heading" key={`heading-${activePreview.label}`}>
+                  <h3>GarageOS</h3>
+                  <span>{String(activePreviewIndex + 1).padStart(2, '0')} / {String(garageOsPreviewScreens.length).padStart(2, '0')}</span>
+                </div>
+                <div
+                  className="project-preview-frame"
+                  onTouchStart={(event) => handleTouchStart(event.changedTouches[0].clientX)}
+                  onTouchEnd={(event) => handleTouchEnd(event.changedTouches[0].clientX)}
                 >
-                  <img
-                    src={garageOsLogin}
-                    alt="Tela de login do sistema GarageOS"
-                    className="project-preview__image"
-                  />
+                  <button
+                    type="button"
+                    className="preview-arrow preview-arrow--previous"
+                    onClick={() => handlePreviewStep('previous')}
+                    aria-label="Ver tela anterior"
+                  >
+                    <FaChevronLeft aria-hidden="true" />
+                  </button>
 
-                  <span className="project-preview__overlay" aria-hidden="true">
-                    <span className="project-preview__action">
-                      <FaExpandAlt />
-                      Visualizar projeto
+                  <button
+                    type="button"
+                    className={`project-preview project-preview--${previewDirection}`}
+                    onClick={() => setPreviewOpen(true)}
+                    aria-label={`Abrir preview da tela ${activePreview.label} do GarageOS`}
+                  >
+                    {!loadedPreviewImages.has(activePreview.src) && (
+                      <span className="project-preview__skeleton" aria-hidden="true" />
+                    )}
+
+                    <img
+                      key={activePreview.src}
+                      src={activePreview.src}
+                      alt={activePreview.alt}
+                      className="project-preview__image"
+                      onLoad={() => {
+                        setLoadedPreviewImages((currentImages) => {
+                          const nextImages = new Set(currentImages);
+                          nextImages.add(activePreview.src);
+                          return nextImages;
+                        });
+                      }}
+                    />
+
+                    <span className="project-preview__overlay" aria-hidden="true">
+                      <span className="project-preview__action">
+                        <FaExpandAlt />
+                        Visualizar projeto
+                      </span>
                     </span>
-                  </span>
-                </button>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="preview-arrow preview-arrow--next"
+                    onClick={() => handlePreviewStep('next')}
+                    aria-label="Ver proxima tela"
+                  >
+                    <FaChevronRight aria-hidden="true" />
+                  </button>
+                </div>
+
+                <div className="preview-progress" aria-hidden="true">
+                  <span style={{ width: `${((activePreviewIndex + 1) / garageOsPreviewScreens.length) * 100}%` }} />
+                </div>
+
+                <div className="preview-thumbnails" aria-label="Miniaturas das telas do preview">
+                  {garageOsPreviewScreens.map((screen, index) => (
+                    <button
+                      key={screen.label}
+                      type="button"
+                      className={index === activePreviewIndex ? 'active' : ''}
+                      onClick={() => handlePreviewSelect(index)}
+                      aria-label={`Ver tela ${screen.label}`}
+                    >
+                      <img src={screen.src} alt="" loading="eager" />
+                      <span>{screen.label}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -542,6 +760,8 @@ function ProjectDetails() {
             <div
               className="preview-modal__content"
               onClick={(event) => event.stopPropagation()}
+              onTouchStart={(event) => handleTouchStart(event.changedTouches[0].clientX)}
+              onTouchEnd={(event) => handleTouchEnd(event.changedTouches[0].clientX)}
             >
               <button
                 type="button"
@@ -552,11 +772,51 @@ function ProjectDetails() {
                 <FaTimes aria-hidden="true" />
               </button>
 
-              <img
-                src={garageOsLogin}
-                alt="Tela de login ampliada do sistema GarageOS"
-                className="preview-modal__image"
-              />
+              <button
+                type="button"
+                className="preview-modal__arrow preview-modal__arrow--previous"
+                onClick={() => handlePreviewStep('previous')}
+                aria-label="Ver tela anterior"
+              >
+                <FaChevronLeft aria-hidden="true" />
+              </button>
+
+              <div className={`preview-modal__image-shell preview-modal__image-shell--${previewDirection}`}>
+                {!loadedPreviewImages.has(activePreview.src) && (
+                  <span className="project-preview__skeleton" aria-hidden="true" />
+                )}
+
+                <img
+                  key={activePreview.src}
+                  src={activePreview.src}
+                  alt={`${activePreview.alt} ampliada`}
+                  className="preview-modal__image"
+                  onLoad={() => {
+                    setLoadedPreviewImages((currentImages) => {
+                      const nextImages = new Set(currentImages);
+                      nextImages.add(activePreview.src);
+                      return nextImages;
+                    });
+                  }}
+                />
+              </div>
+
+              <button
+                type="button"
+                className="preview-modal__arrow preview-modal__arrow--next"
+                onClick={() => handlePreviewStep('next')}
+                aria-label="Ver proxima tela"
+              >
+                <FaChevronRight aria-hidden="true" />
+              </button>
+
+              <div className="preview-modal__caption" key={`modal-caption-${activePreview.label}`}>
+                <div>
+                  <strong>{activePreview.label}</strong>
+                  <p>{activePreview.description}</p>
+                </div>
+                <span>{String(activePreviewIndex + 1).padStart(2, '0')} / {String(garageOsPreviewScreens.length).padStart(2, '0')}</span>
+              </div>
             </div>
           </div>
         )}
