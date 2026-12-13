@@ -1,5 +1,6 @@
 import hero from '../../assets/hero-optimized.jpg';
 import { FaCircle, FaGraduationCap, FaLaptopCode, FaMapMarkerAlt } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
 const profileItems = [
   { Icon: FaMapMarkerAlt, label: 'Araripina - PE' },
@@ -21,12 +22,12 @@ function Hero() {
         </p>
 
         <div className="hero-cta">
-          <a href="/Erick_Sousa_CV.pdf" className="button button-primary" download>
+          <a href={`${import.meta.env.BASE_URL}Erick_Sousa_CV.pdf`} className="button button-primary" download>
             Download CV
           </a>
-          <a href="#projects" className="button button-outline">
+          <Link to="/#projects" className="button button-outline">
             Ver Projetos
-          </a>
+          </Link>
         </div>
 
         <p className="hero-tech-signature" aria-label="Java, Spring Boot, React, PostgreSQL e Docker">
@@ -62,10 +63,10 @@ function Hero() {
         </aside>
       </div>
 
-      <a href="#about" className="hero-scroll-indicator" aria-label="Rolar para a seção Sobre">
+      <Link to="/#about" className="hero-scroll-indicator" aria-label="Rolar para a seção Sobre">
         <span className="hero-scroll-indicator__mouse" aria-hidden="true" />
         <span>Scroll Down</span>
-      </a>
+      </Link>
     </section>
   );
 }

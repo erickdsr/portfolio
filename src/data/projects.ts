@@ -3,6 +3,7 @@ export interface Project {
   title: string;
   description: string;
   stack: string;
+  repositoryUrl: string;
   longDescription: string;
   challenge: string;
   solution: string;
@@ -16,6 +17,7 @@ export const projects: Project[] = [
     title: 'Oficina System',
     description: 'Sistema ERP desenvolvido para gestão de distribuidoras de peças automotivas.',
     stack: 'Java / Spring Boot / React / PostgreSQL',
+    repositoryUrl: 'https://github.com/erickdsr/oficina-system',
     longDescription:
       'Sistema ERP em desenvolvimento para gestão de distribuidoras de peças automotivas. Desenvolvido com Java, Spring Boot, React com TypeScript e PostgreSQL, utiliza autenticação JWT, Spring Security, JPA/Hibernate, Docker e Swagger. O projeto foi estruturado seguindo arquitetura em camadas, Clean Code e boas práticas para garantir segurança, organização e facilidade de evolução',
     challenge:
@@ -31,11 +33,12 @@ export const projects: Project[] = [
   },
   {
     id: 'portfolio',
-    title: 'Portfolio pessoal',
+    title: 'Portfólio pessoal',
     description: 'Site moderno e responsivo para apresentar minhas habilidades, projetos e contatos.',
     stack: 'React / TypeScript / Vite',
+    repositoryUrl: 'https://github.com/erickdsr/portfolio',
     longDescription:
-      'Este portfolio foi criado para destacar minha trajetória, compartilhar meus projetos e oferecer uma experiência visual limpa e profissional.',
+      'Este portfólio foi criado para destacar minha trajetória, compartilhar meus projetos e oferecer uma experiência visual limpa e profissional.',
     challenge:
       'Criar uma interface atrativa, responsiva e com navegação simples para apresentar conteúdo de forma elegante.',
     solution:
@@ -45,6 +48,6 @@ export const projects: Project[] = [
       'Seções bem organizadas para apresentação profissional.',
       'Navegação interna para explorar projetos com mais profundidade.',
     ],
-    technologies: ['React', 'TypeScript', 'Vite', 'CSS Modules', 'React Router'],
+    technologies: ['React', 'TypeScript', 'Vite', 'CSS', 'React Router'],
   },
 ];

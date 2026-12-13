@@ -1,16 +1,19 @@
 import { type MouseEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { projects } from '../../data/projects';
+import type { ProjectTransitionState } from '../../types';
 
 function Projects() {
   const navigate = useNavigate();
 
-  const handleOpenProject = (event: MouseEvent<HTMLAnchorElement>, projectId: string) => {
+  const handleOpenProject = (event: MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (event.button !== 0 || event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) return;
+
     event.preventDefault();
 
     const rect = event.currentTarget.getBoundingClientRect();
 
-    navigate(`/project/${projectId}`, {
+    navigate(path, {
       state: {
         originRect: {
           x: rect.left,
@@ -18,7 +21,7 @@ function Projects() {
           width: rect.width,
           height: rect.height,
         },
-      },
+      } satisfies ProjectTransitionState,
     });
   };
 
@@ -35,14 +38,14 @@ function Projects() {
             <span className="project-stack">{project.stack}</span>
             <h3>{project.title}</h3>
             <p>{project.description}</p>
-            <a
-              href={`/project/${project.id}`}
+            <Link
+              to={`/project/${project.id}`}
               className="project-link"
-              onClick={(event) => handleOpenProject(event, project.id)}
+              onClick={(event) => handleOpenProject(event, `/project/${project.id}`)}
             >
               Ver detalhes
               <span className="link-arrow">→</span>
-            </a>
+            </Link>
           </article>
         ))}
       </div>

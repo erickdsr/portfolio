@@ -1,76 +1,29 @@
-# React + TypeScript + Vite
+# Portfólio de Erick Sousa
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfólio pessoal com apresentação profissional, habilidades, projetos e contatos. Desenvolvido com React 19.2.7, TypeScript, Vite e CSS.
 
-Currently, two official plugins are available:
+## Desenvolvimento
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 24 e npm.
 
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Execute `npm run lint` para verificar o código e `npm run build` para verificar os tipos e gerar a versão de produção em `dist/`. Use `npm run preview` para abrir o build localmente.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Estrutura
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- `src/pages/` contém a página inicial e os detalhes de projeto.
+- `src/components/` reúne as seções da página inicial, o rodapé, a galeria e os diagramas.
+- `src/data/` contém os dados dos projetos, as habilidades e as telas da galeria do GarageOS.
+- `src/router/` define as rotas do portfólio.
+- `src/styles/` contém as variáveis e os estilos base. Os estilos dos detalhes e dos diagramas ficam ao lado do código correspondente.
+- `src/assets/` contém as imagens importadas pelos componentes. `public/` contém o currículo em PDF e o favicon.
 
-```
+## Publicação
+
+Publique o conteúdo de `dist/` em uma hospedagem estática. As rotas usam o fragmento da URL, como `/#/project/portfolio`, e funcionam sem regras de redirecionamento no servidor. Para hospedar em um subdiretório, use `npm run build -- --base=/nome-do-repositorio/`.
+
+Use dados fictícios nas capturas de tela do GarageOS. Os arquivos de `public/` e as imagens importadas pelo frontend podem ser baixados por qualquer visitante.

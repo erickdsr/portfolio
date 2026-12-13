@@ -1,4 +1,3 @@
-// Footer.tsx
 function Footer() {
   return (
     <footer className="site-footer">
