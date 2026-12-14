@@ -1,12 +1,11 @@
 import hero from '../../assets/hero-optimized.jpg';
-import { FaCircle, FaGraduationCap, FaLaptopCode, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaGraduationCap, FaLaptopCode, FaMapMarkerAlt } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
 const profileItems = [
   { Icon: FaMapMarkerAlt, label: 'Araripina - PE' },
-  { Icon: FaLaptopCode, label: 'Desenvolvedor Full Stack' },
+  { Icon: FaLaptopCode, label: 'Java • Spring Boot • React' },
   { Icon: FaGraduationCap, label: 'ADS • UNIASSELVI' },
-  { Icon: FaCircle, label: 'Disponível para oportunidades' },
 ];
 
 function Hero() {
@@ -49,7 +48,6 @@ function Hero() {
         </div>
 
         <aside className="hero-tech-panel" aria-label="Perfil profissional">
-          <span className="hero-tech-panel__eyebrow">Profile</span>
           <div className="hero-tech-panel__list">
             {profileItems.map((item) => (
               <span className="hero-tech-panel__item" key={item.label}>
@@ -62,11 +60,6 @@ function Hero() {
           </div>
         </aside>
       </div>
-
-      <Link to="/#about" className="hero-scroll-indicator" aria-label="Rolar para a seção Sobre">
-        <span className="hero-scroll-indicator__mouse" aria-hidden="true" />
-        <span>Scroll Down</span>
-      </Link>
     </section>
   );
 }
