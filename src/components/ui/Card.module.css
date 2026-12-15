@@ -14,6 +14,6 @@
 
 @media (max-width: 680px) {
   .card {
-    padding: 1.2rem;
+    padding: var(--card-padding-mobile, 1.2rem);
   }
 }
