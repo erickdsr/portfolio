@@ -363,7 +363,7 @@ main section {
 .project-card,
 .contact-card,
 .highlight-card {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--card-bg);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-md);
   padding: 1.75rem;
@@ -399,7 +399,7 @@ main section {
 .about-description:focus-within {
   transform: translateY(-3px);
   border-color: rgba(125, 211, 252, 0.28);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--card-bg-hover);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
 }
 
@@ -413,7 +413,7 @@ main section {
 .highlight-card:focus-within {
   transform: translateY(-3px);
   border-color: rgba(125, 211, 252, 0.28);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--card-bg-hover);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
 }
 
@@ -478,7 +478,7 @@ main section {
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.088);
   border-radius: 22px;
-  background: #151515;
+  background: var(--card-bg);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.19), inset 0 1px 0 rgba(255, 255, 255, 0.052);
   backdrop-filter: blur(22px);
   translate: 0 0;
@@ -850,7 +850,7 @@ main section {
 .project-card:focus-within {
   transform: translateY(-3px);
   border-color: rgba(125, 211, 252, 0.28);
-  background: rgba(255, 255, 255, 0.045);
+  background: var(--card-bg-hover);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
 }
 
@@ -938,7 +938,7 @@ main section {
 .contact-card:focus-visible {
   transform: translateY(-4px);
   border-color: rgba(37, 99, 235, 0.45);
-  background: rgba(37, 99, 235, 0.12);
+  background: var(--card-bg-hover);
   box-shadow: 0 16px 40px rgba(37, 99, 235, 0.18);
 }
 

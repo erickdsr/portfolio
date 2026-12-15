@@ -1,5 +1,7 @@
 :root {
   --bg: #000;
+  --card-bg: #151515;
+  --card-bg-hover: #1b1b1b;
 
   --primary: #2563EB;
   --primary-hover: #1D4ED8;
