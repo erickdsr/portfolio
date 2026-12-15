@@ -95,9 +95,7 @@ main section {
   width: min(100%, 1440px);
   max-width: 1440px;
   margin: 0 auto;
-  min-height: 88vh;
   padding-top: clamp(5.75rem, 8vw, 7.25rem);
-  padding-bottom: clamp(4.25rem, 7vw, 6rem);
   overflow: hidden;
 }
 
@@ -827,27 +825,12 @@ main section {
 .project-card {
   display: grid;
   gap: 1rem;
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: auto auto 1fr;
   min-height: 100%;
   transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
 }
 
-.project-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--primary);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.project-link:hover,
-.project-link:focus-visible {
-  color: #60a5fa;
-}
-
-.project-card:hover,
-.project-card:focus-within {
+.project-card:hover {
   transform: translateY(-3px);
   border-color: rgba(125, 211, 252, 0.28);
   background: var(--card-bg-hover);
@@ -873,36 +856,6 @@ main section {
 .project-card p {
   color: var(--text-secondary);
   line-height: 1.8;
-}
-
-.project-card a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--text);
-  font-weight: 600;
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  width: fit-content;
-  transition: color var(--transition), transform var(--transition), border-color var(--transition), text-shadow var(--transition);
-}
-
-.project-card a:hover,
-.project-card a:focus-visible {
-  color: #7dd3fc;
-  transform: translateX(4px);
-  border-color: #7dd3fc;
-  text-shadow: 0 0 12px rgba(125, 211, 252, 0.25);
-}
-
-.link-arrow {
-  display: inline-block;
-  transition: transform var(--transition);
-}
-
-.project-card a:hover .link-arrow,
-.project-card a:focus-visible .link-arrow {
-  transform: translateX(4px);
 }
 
 .contact-section {
@@ -982,8 +935,6 @@ main section {
   .hero {
     grid-template-columns: 1fr;
     gap: 2.25rem;
-    min-height: auto;
-    padding-bottom: 3.5rem;
     text-align: center;
   }
 
@@ -1062,7 +1013,6 @@ main section {
   .hero {
     padding-top: 6rem;
     gap: 1.75rem;
-    padding-bottom: 2.5rem;
   }
 
   .hero-content h1 {
@@ -1155,8 +1105,4 @@ main section {
   .contact-card span {
     letter-spacing: 0.08em;
   }
-}
-
-.route-loading {
-  padding: 2rem 1rem;
 }

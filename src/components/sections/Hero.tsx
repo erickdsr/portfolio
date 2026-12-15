@@ -1,6 +1,5 @@
 import hero from '../../assets/hero-optimized.jpg';
 import { FaGraduationCap, FaLaptopCode, FaMapMarkerAlt } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
 
 const profileItems = [
   { Icon: FaMapMarkerAlt, label: 'Araripina - PE' },
@@ -24,9 +23,9 @@ function Hero() {
           <a href={`${import.meta.env.BASE_URL}Erick_Sousa_CV.pdf`} className="button button-primary" download>
             Download CV
           </a>
-          <Link to="/#projects" className="button button-outline">
+          <a href="#projects" className="button button-outline">
             Ver Projetos
-          </Link>
+          </a>
         </div>
 
         <p className="hero-tech-signature" aria-label="Java, Spring Boot, React, PostgreSQL e Docker">

@@ -1,8 +1,8 @@
-import AppRouter from './router/AppRouter';
+import Home from './pages/Home';
 import './App.css';
 
 function App() {
-  return <AppRouter />;
+  return <Home />;
 }
 
 export default App;

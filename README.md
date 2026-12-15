@@ -15,15 +15,14 @@ Execute `npm run lint` para verificar o código e `npm run build` para verificar
 
 ## Estrutura
 
-- `src/pages/` contém a página inicial e os detalhes de projeto.
-- `src/components/` reúne as seções da página inicial, o rodapé, a galeria e os diagramas.
-- `src/data/` contém os dados dos projetos, as habilidades e as telas da galeria do GarageOS.
-- `src/router/` define as rotas do portfólio.
-- `src/styles/` contém as variáveis e os estilos base. Os estilos dos detalhes e dos diagramas ficam ao lado do código correspondente.
+- `src/pages/` contém a página do portfólio.
+- `src/components/` reúne as seções e o rodapé.
+- `src/data/` contém os dados dos projetos e das habilidades.
+- `src/styles/` contém as variáveis e os estilos base.
 - `src/assets/` contém as imagens importadas pelos componentes. `public/` contém o currículo em PDF e o favicon.
 
 ## Publicação
 
-Publique o conteúdo de `dist/` em uma hospedagem estática. As rotas usam o fragmento da URL, como `/#/project/portfolio`, e funcionam sem regras de redirecionamento no servidor. Para hospedar em um subdiretório, use `npm run build -- --base=/nome-do-repositorio/`.
+Publique o conteúdo de `dist/` em uma hospedagem estática. O portfólio usa uma única página, com links para seções como `#projects`. Para hospedar em um subdiretório, use `npm run build -- --base=/nome-do-repositorio/`.
 
-Use dados fictícios nas capturas de tela do GarageOS. Os arquivos de `public/` e as imagens importadas pelo frontend podem ser baixados por qualquer visitante.
+Os arquivos de `public/` e as imagens importadas pelo frontend podem ser baixados por qualquer visitante.
