@@ -376,7 +376,7 @@ main section {
 .about-description {
   line-height: 1.85;
   color: rgba(255, 255, 255, 0.86);
-  transition: transform var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
+  transition: translate var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
 }
 
 .about-description p:first-child {
@@ -395,7 +395,7 @@ main section {
 
 .about-description:hover,
 .about-description:focus-within {
-  transform: translateY(-3px);
+  translate: 0 -3px;
   border-color: rgba(125, 211, 252, 0.28);
   background: var(--card-bg-hover);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
@@ -404,12 +404,12 @@ main section {
 .highlight-card {
   display: grid;
   gap: 0.75rem;
-  transition: transform var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
+  transition: translate var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
 }
 
 .highlight-card:hover,
 .highlight-card:focus-within {
-  transform: translateY(-3px);
+  translate: 0 -3px;
   border-color: rgba(125, 211, 252, 0.28);
   background: var(--card-bg-hover);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
@@ -827,11 +827,11 @@ main section {
   gap: 1rem;
   grid-template-rows: auto auto 1fr;
   min-height: 100%;
-  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+  transition: translate 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
 }
 
 .project-card:hover {
-  transform: translateY(-3px);
+  translate: 0 -3px;
   border-color: rgba(125, 211, 252, 0.28);
   background: var(--card-bg-hover);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
@@ -884,12 +884,12 @@ main section {
   border: 1px solid rgba(255, 255, 255, 0.08);
   text-decoration: none;
   color: var(--text);
-  transition: transform var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
+  transition: translate var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
 }
 
 .contact-card:hover,
 .contact-card:focus-visible {
-  transform: translateY(-4px);
+  translate: 0 -4px;
   border-color: rgba(37, 99, 235, 0.45);
   background: var(--card-bg-hover);
   box-shadow: 0 16px 40px rgba(37, 99, 235, 0.18);

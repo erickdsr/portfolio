@@ -2,6 +2,7 @@ import { type CSSProperties } from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { skills } from '../../data/skills';
 import type { SkillCategory } from '../../types';
+import { cardRevealVariants, cardRevealViewport } from './cardReveal';
 
 const skillCards: Array<{
   category: SkillCategory;
@@ -50,25 +51,6 @@ const containerVariants: Variants = {
   },
 };
 
-const cardVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: 28,
-    scale: 0.96,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      type: 'spring',
-      stiffness: 95,
-      damping: 18,
-      mass: 0.72,
-    },
-  },
-};
-
 function Skills() {
   return (
     <section id="skills" className="skills">
@@ -82,7 +64,7 @@ function Skills() {
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.22 }}
+        viewport={cardRevealViewport}
       >
         {skillCards.map((card) => {
           const filteredSkills = skills.filter((skill) => skill.category === card.category);
@@ -93,7 +75,7 @@ function Skills() {
             <motion.article
               key={card.category}
               className={`skills-card ${card.className} ${card.floatClass}`}
-              variants={cardVariants}
+              variants={cardRevealVariants}
               whileHover={{ y: -8 }}
               transition={{ type: 'spring', stiffness: 260, damping: 24 }}
               style={{ '--skill-count': filteredSkills.length } as CSSProperties}

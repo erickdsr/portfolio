@@ -1,6 +1,10 @@
+import { motion } from 'framer-motion';
 import { FaEnvelope, FaLinkedin, FaGithub } from 'react-icons/fa';
+import { useCardReveal } from './cardReveal';
 
 function Contact() {
+  const cardReveal = useCardReveal();
+
   return (
     <section id="contact" className="contact-section section">
       <div className="section-heading">
@@ -14,37 +18,39 @@ function Contact() {
       </p>
 
       <div className="contact-grid">
-        <a href="mailto:erick.s0usa@outlook.com" className="contact-card">
+        <motion.a href="mailto:erick.s0usa@outlook.com" className="contact-card" {...cardReveal}>
           <span className="contact-card-title">
             <FaEnvelope aria-hidden="true" />
             E-mail
           </span>
           <strong>Enviar e-mail</strong>
-        </a>
-        <a
+        </motion.a>
+        <motion.a
           href="https://www.linkedin.com/in/erickdsr/"
           target="_blank"
           rel="noreferrer"
           className="contact-card"
+          {...cardReveal}
         >
           <span className="contact-card-title">
             <FaLinkedin aria-hidden="true" />
             LinkedIn
           </span>
           <strong>Vamos nos conectar</strong>
-        </a>
-        <a
+        </motion.a>
+        <motion.a
           href="https://github.com/erickdsr"
           target="_blank"
           rel="noreferrer"
           className="contact-card"
+          {...cardReveal}
         >
           <span className="contact-card-title">
             <FaGithub aria-hidden="true" />
             GitHub
           </span>
           <strong>Explorar repositórios</strong>
-        </a>
+        </motion.a>
       </div>
     </section>
   );

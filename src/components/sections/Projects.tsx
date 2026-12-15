@@ -1,6 +1,10 @@
+import { motion } from 'framer-motion';
 import { projects } from '../../data/projects';
+import { useCardReveal } from './cardReveal';
 
 function Projects() {
+  const cardReveal = useCardReveal();
+
   return (
     <section id="projects" className="section" aria-labelledby="projects-title" tabIndex={-1}>
       <div className="section-heading">
@@ -10,11 +14,11 @@ function Projects() {
 
       <div className="projects-grid">
         {projects.map((project) => (
-          <article className="project-card" key={project.id}>
+          <motion.article className="project-card" key={project.id} {...cardReveal}>
             <span className="project-stack">{project.stack}</span>
             <h3>{project.title}</h3>
             <p>{project.description}</p>
-          </article>
+          </motion.article>
         ))}
       </div>
     </section>
