@@ -13,7 +13,7 @@
 
 @media (max-width: 680px) {
   .main {
-    --section-padding-block: 3.5rem;
+    --section-padding-block: 3rem;
     --section-scroll-offset: 96px;
   }
 }
