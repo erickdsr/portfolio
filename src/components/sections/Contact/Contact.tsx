@@ -17,14 +17,14 @@ const contactLinks = [
     href: 'https://www.linkedin.com/in/erickdsr/',
     Icon: FaLinkedin,
     label: 'LinkedIn',
-    action: 'Vamos nos conectar',
+    action: 'Acessar perfil',
     external: true,
   },
   {
     href: 'https://github.com/erickdsr',
     Icon: FaGithub,
     label: 'GitHub',
-    action: 'Explorar repositórios',
+    action: 'Ver repositórios',
     external: true,
   },
 ];
@@ -36,13 +36,12 @@ function Contact() {
     <Section
       id="contact"
       label="Contato"
-      title="Conectar, colaborar e construir."
+      title="Vamos conversar?"
       className={styles.root}
       emphasizeLabel
     >
       <p className={styles.intro}>
-        Estou aberto a novas oportunidades, projetos freelancer ou apenas para
-        trocar uma ideia sobre tecnologia. Entre em contato por onde preferir!
+        Estou disponível para projetos freelancer, colaborações e trocar ideias sobre tecnologia.
       </p>
 
       <div className={styles.grid}>
