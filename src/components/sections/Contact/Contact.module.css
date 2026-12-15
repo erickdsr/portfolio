@@ -1,0 +1,67 @@
+.root {
+  --section-width: var(--contact-width);
+}
+
+.intro {
+  max-width: 640px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 2rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.contact {
+  composes: card from "../../ui/Card.module.css";
+  --card-padding: 1.5rem;
+  display: grid;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.contact:hover,
+.contact:focus-visible {
+  translate: 0 -4px;
+  border-color: rgba(37, 99, 235, 0.45);
+  background: var(--card-bg-hover);
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.18);
+}
+
+.contactCardTitle {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.contactCardTitle svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.contact strong {
+  font-size: 1rem;
+  word-break: break-all;
+}
+
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .contactCardTitle {
+    letter-spacing: 0.08em;
+  }
+}

@@ -1,0 +1,19 @@
+.card {
+  --card-duration: var(--transition);
+
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--card-padding, 1.75rem);
+  transition:
+    translate var(--card-duration),
+    border-color var(--card-duration),
+    background var(--card-duration),
+    box-shadow var(--card-duration);
+}
+
+@media (max-width: 680px) {
+  .card {
+    padding: 1.2rem;
+  }
+}

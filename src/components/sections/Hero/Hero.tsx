@@ -1,5 +1,7 @@
-import hero from '../../assets/hero-optimized.jpg';
 import { FaGraduationCap, FaLaptopCode, FaMapMarkerAlt } from 'react-icons/fa';
+import heroPortrait from '../../../assets/hero-optimized.jpg';
+import sectionStyles from '../../ui/Section.module.css';
+import styles from './Hero.module.css';
 
 const profileItems = [
   { Icon: FaMapMarkerAlt, label: 'Araripina - PE' },
@@ -9,26 +11,26 @@ const profileItems = [
 
 function Hero() {
   return (
-    <section id="home" className="hero">
-      <div className="hero-content">
-        <p className="section-label">Portfólio</p>
-        <h1>Erick Sousa</h1>
+    <section id="home" className={styles.hero} aria-labelledby="home-title">
+      <div className={styles.heroContent}>
+        <p className={sectionStyles.eyebrow}>Portfólio</p>
+        <h1 id="home-title">Erick Sousa</h1>
         <h2>Desenvolvedor Full Stack</h2>
         <p>
           Desenvolvo aplicações web modernas utilizando Java, Spring Boot e React, com foco em arquitetura
           escalável, APIs REST, autenticação JWT, bancos relacionais e interfaces responsivas.
         </p>
 
-        <div className="hero-cta">
-          <a href={`${import.meta.env.BASE_URL}Erick_Sousa_CV.pdf`} className="button button-primary" download>
+        <div className={styles.heroCta}>
+          <a href={`${import.meta.env.BASE_URL}Erick_Sousa_CV.pdf`} className={[styles.button, styles.buttonPrimary].join(' ')} download>
             Download CV
           </a>
-          <a href="#projects" className="button button-outline">
+          <a href="#projects" className={[styles.button, styles.buttonOutline].join(' ')}>
             Ver Projetos
           </a>
         </div>
 
-        <p className="hero-tech-signature" aria-label="Java, Spring Boot, React, PostgreSQL e Docker">
+        <p className={styles.heroTechSignature} aria-label="Java, Spring Boot, React, PostgreSQL e Docker">
           <span>Java</span>
           <span aria-hidden="true">•</span>
           <span>Spring Boot</span>
@@ -41,16 +43,16 @@ function Hero() {
         </p>
       </div>
 
-      <div className="hero-visual">
-        <div className="hero-image">
-          <img src={hero} alt="Erick Sousa" fetchPriority="high" />
+      <div className={styles.heroVisual}>
+        <div className={styles.heroImage}>
+          <img src={heroPortrait} alt="Erick Sousa" fetchPriority="high" />
         </div>
 
-        <aside className="hero-tech-panel" aria-label="Perfil profissional">
-          <div className="hero-tech-panel__list">
+        <aside className={styles.heroTechPanel} aria-label="Perfil profissional">
+          <div className={styles.heroTechPanelList}>
             {profileItems.map((item) => (
-              <span className="hero-tech-panel__item" key={item.label}>
-                <span className="hero-tech-panel__marker" aria-hidden="true">
+              <span className={styles.heroTechPanelItem} key={item.label}>
+                <span className={styles.heroTechPanelMarker} aria-hidden="true">
                   <item.Icon />
                 </span>
                 {item.label}

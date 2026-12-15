@@ -1,10 +1,16 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles/global.css';
-import App from './App';
+import Home from './pages/Home';
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root');
+
+if (!root) {
+  throw new Error('Elemento raiz do portfólio não encontrado.');
+}
+
+createRoot(root).render(
   <StrictMode>
-    <App />
+    <Home />
   </StrictMode>,
 );

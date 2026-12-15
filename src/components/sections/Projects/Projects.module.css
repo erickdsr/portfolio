@@ -1,0 +1,53 @@
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  align-items: stretch;
+}
+
+.project {
+  composes: card from "../../ui/Card.module.css";
+  --card-duration: 180ms;
+
+  display: grid;
+  gap: 1rem;
+  grid-template-rows: auto auto 1fr;
+  min-height: 100%;
+}
+
+.project:hover {
+  translate: 0 -3px;
+  border-color: var(--border-interactive);
+  background: var(--card-bg-hover);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+}
+
+.stack {
+  color: #7dd3fc;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  min-height: 2.2rem;
+}
+
+.project h3 {
+  font-size: 1.45rem;
+  overflow-wrap: anywhere;
+}
+
+.project p {
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .stack {
+    letter-spacing: 0.08em;
+  }
+}

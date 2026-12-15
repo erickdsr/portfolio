@@ -1,0 +1,25 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background: var(--bg);
+}
+
+:where(.main) > section {
+  width: 100%;
+  padding: var(--section-padding-block) var(--section-padding-inline);
+  scroll-margin-top: var(--section-scroll-offset);
+}
+
+@media (max-width: 680px) {
+  .main {
+    --section-padding-block: 3.5rem;
+    --section-scroll-offset: 96px;
+  }
+}
+
+@media (max-width: 420px) {
+  .main {
+    --section-padding-inline: 0.85rem;
+  }
+}

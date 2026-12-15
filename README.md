@@ -15,10 +15,11 @@ Execute `npm run lint` para verificar o código e `npm run build` para verificar
 
 ## Estrutura
 
-- `src/pages/` contém a página do portfólio.
-- `src/components/` reúne as seções e o rodapé.
-- `src/data/` contém os dados dos projetos e das habilidades.
-- `src/styles/` contém as variáveis e os estilos base.
+- `src/pages/` contém a página do portfólio e o espaçamento entre as seções.
+- `src/components/sections/` reúne as seções, com seus CSS Modules e dados específicos.
+- `src/components/ui/` contém a estrutura compartilhada das seções, os estilos base dos cards e a animação de entrada.
+- `src/components/layout/` contém o rodapé.
+- `src/styles/` contém o reset, os estilos globais e as variáveis do tema.
 - `src/assets/` contém as imagens importadas pelos componentes. `public/` contém o currículo em PDF e o favicon.
 
 ## Publicação

@@ -3,18 +3,28 @@
   --card-bg: #151515;
   --card-bg-hover: #1b1b1b;
 
-  --primary: #2563EB;
-  --primary-hover: #1D4ED8;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --text: #fafafa;
+  --text-secondary: #a1a1aa;
+  --font-sans: Inter, sans-serif;
 
-  --text: #FAFAFA;
-  --text-secondary: #A1A1AA;
-
-  --border: #2E2E2E;
-
-  --radius-sm: 12px;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-interactive: rgba(125, 211, 252, 0.28);
   --radius-md: 16px;
 
-  --transition: .3s ease;
+  --content-width: 1280px;
+  --hero-width: 1440px;
+  --contact-width: 1000px;
+  --section-padding-block: clamp(4rem, 8vw, 6rem);
+  --section-padding-inline: clamp(1rem, 4vw, 2rem);
+  --section-scroll-offset: 80px;
+
+  --transition: 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 * {
@@ -26,5 +36,11 @@
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: Inter, sans-serif;
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
