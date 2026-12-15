@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { FaEnvelope, FaGithub, FaLinkedin } from 'react-icons/fa';
+import { Mail } from 'lucide-react';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import Section from '../../ui/Section';
 import { useCardReveal } from '../../ui/useCardReveal';
 import styles from './Contact.module.css';
@@ -7,7 +8,7 @@ import styles from './Contact.module.css';
 const contactLinks = [
   {
     href: 'mailto:erick.s0usa@outlook.com',
-    Icon: FaEnvelope,
+    Icon: Mail,
     label: 'E-mail',
     action: 'Enviar e-mail',
     external: false,

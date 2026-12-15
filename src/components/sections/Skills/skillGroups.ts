@@ -1,5 +1,6 @@
+import { Database, TestTubeDiagonal, type LucideIcon } from 'lucide-react';
 import type { IconType } from 'react-icons';
-import { FaDatabase, FaJava, FaVial } from 'react-icons/fa';
+import { FaJava } from 'react-icons/fa';
 import {
   SiAngular,
   SiCss,
@@ -26,7 +27,7 @@ type SkillCategory = 'backend' | 'frontend' | 'database' | 'quality' | 'tools';
 
 type Skill = {
   name: string;
-  icon: IconType;
+  icon: IconType | LucideIcon;
   color: string;
 };
 
@@ -60,7 +61,7 @@ export const skillGroups: SkillGroup[] = [
       { name: 'React', icon: SiReact, color: '#61DAFB' },
       { name: 'JavaScript', icon: SiJavascript, color: '#F7DF1E' },
       { name: 'HTML5', icon: SiHtml5, color: '#E34F26' },
-      { name: 'CSS3', icon: SiCss, color: '#1572B6' },
+      { name: 'CSS3', icon: SiCss, color: '#663399' },
       { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#38BDF8' },
     ],
   },
@@ -71,7 +72,7 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: 'PostgreSQL', icon: SiPostgresql, color: '#336791' },
       { name: 'MySQL', icon: SiMysql, color: '#4479A1' },
-      { name: 'SQL', icon: FaDatabase, color: '#7DD3FC' },
+      { name: 'SQL', icon: Database, color: '#7DD3FC' },
     ],
   },
   {
@@ -80,7 +81,7 @@ export const skillGroups: SkillGroup[] = [
     subtitle: 'Testes, validação e qualidade de código',
     skills: [
       { name: 'JUnit 5', icon: SiJunit5, color: '#25A162' },
-      { name: 'Mockito', icon: FaVial, color: '#75AD37' },
+      { name: 'Mockito', icon: TestTubeDiagonal, color: '#75AD37' },
       { name: 'SonarQube', icon: SiSonarqubeserver, color: '#499CD6' },
       { name: 'Postman', icon: SiPostman, color: '#FF6C37' },
     ],

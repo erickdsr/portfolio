@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FaExternalLinkAlt, FaRegImage } from 'react-icons/fa';
+import { ExternalLink, Image } from 'lucide-react';
 import { useCardReveal } from '../../ui/useCardReveal';
 import type { Project } from './projectData';
 import styles from './ProjectCard.module.css';
@@ -14,7 +14,7 @@ function ProjectCard({ project }: { project: Project }) {
         {image ? (
           <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
         ) : (
-          <FaRegImage aria-hidden="true" />
+          <Image aria-hidden="true" />
         )}
       </div>
 
@@ -38,7 +38,7 @@ function ProjectCard({ project }: { project: Project }) {
             rel="noreferrer"
             aria-label={`Repositório de ${title} (abre em nova aba)`}
           >
-            Repositório <FaExternalLinkAlt aria-hidden="true" />
+            Repositório <ExternalLink aria-hidden="true" />
           </a>
         )}
       </div>
