@@ -92,27 +92,6 @@
   box-shadow: 0 16px 34px rgba(37, 99, 235, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
-.heroTechSignature {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem 0.82rem;
-  margin-top: 0.28rem;
-  font-size: 0.94rem;
-  font-weight: 500;
-  letter-spacing: 0.035em;
-  opacity: 0.82;
-}
-
-.heroContent .heroTechSignature {
-  color: var(--text-secondary);
-}
-
-.heroTechSignature span[aria-hidden='true'] {
-  color: rgba(96, 165, 250, 0.72);
-  font-size: 0.72rem;
-}
-
 .heroVisual {
   position: relative;
   display: grid;
@@ -204,6 +183,7 @@
 .heroTechPanelMarker {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   width: 1.15rem;
   justify-content: center;
   color: #60a5fa;
@@ -216,6 +196,17 @@
 .heroTechPanelMarker svg {
   width: 0.95rem;
   height: 0.95rem;
+}
+
+.availabilityMarker {
+  composes: heroTechPanelMarker;
+  color: #22c55e;
+}
+
+.availabilityMarker svg {
+  width: 0.5rem;
+  height: 0.5rem;
+  fill: currentColor;
 }
 
 .heroTechPanel:hover .heroTechPanelMarker {
@@ -284,10 +275,6 @@
     justify-content: center;
   }
 
-  .heroTechSignature {
-    margin-inline: auto;
-  }
-
   .heroVisual {
     order: -1;
     width: min(100%, 560px);
@@ -334,12 +321,6 @@
   .button {
     width: 100%;
     min-width: 0;
-  }
-
-  .heroTechSignature {
-    max-width: 22rem;
-    font-size: 0.88rem;
-    line-height: 1.7;
   }
 
   .heroVisual {

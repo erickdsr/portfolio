@@ -1,12 +1,13 @@
-import { FaGraduationCap, FaLaptopCode, FaMapMarkerAlt } from 'react-icons/fa';
+import { BuildingComplex, Circle, Download, Eye, GraduationCap, MapPin } from 'lucide-react';
 import heroPortrait from '../../../assets/hero-optimized.jpg';
 import sectionStyles from '../../ui/Section.module.css';
 import styles from './Hero.module.css';
 
 const profileItems = [
-  { Icon: FaMapMarkerAlt, label: 'Araripina - PE' },
-  { Icon: FaLaptopCode, label: 'Java • Spring Boot • React' },
-  { Icon: FaGraduationCap, label: 'ADS • UNIASSELVI' },
+  { Icon: MapPin, label: 'Araripina - PE' },
+  { Icon: BuildingComplex, label: 'CWI Software' },
+  { Icon: GraduationCap, label: 'ADS • UNIASSELVI' },
+  { Icon: Circle, label: 'Disponível para projetos freelance', markerClassName: styles.availabilityMarker },
 ];
 
 function Hero() {
@@ -17,30 +18,20 @@ function Hero() {
         <h1 id="home-title">Erick Sousa</h1>
         <h2>Desenvolvedor Full Stack</h2>
         <p>
-          Desenvolvo aplicações web modernas utilizando Java, Spring Boot e React, com foco em arquitetura
-          escalável, APIs REST, autenticação JWT, bancos relacionais e interfaces responsivas.
+          Desenvolvo aplicações web com Java, Spring Boot e Angular, com foco em arquitetura de software,
+          qualidade de código e soluções que atendam às necessidades do negócio.
         </p>
 
         <div className={styles.heroCta}>
           <a href={`${import.meta.env.BASE_URL}Erick_Sousa_CV.pdf`} className={[styles.button, styles.buttonPrimary].join(' ')} download>
-            Download CV
+            <Download size={16} aria-hidden="true" />
+            Baixar currículo
           </a>
           <a href="#projects" className={[styles.button, styles.buttonOutline].join(' ')}>
+            <Eye size={16} aria-hidden="true" />
             Ver Projetos
           </a>
         </div>
-
-        <p className={styles.heroTechSignature} aria-label="Java, Spring Boot, React, PostgreSQL e Docker">
-          <span>Java</span>
-          <span aria-hidden="true">•</span>
-          <span>Spring Boot</span>
-          <span aria-hidden="true">•</span>
-          <span>React</span>
-          <span aria-hidden="true">•</span>
-          <span>PostgreSQL</span>
-          <span aria-hidden="true">•</span>
-          <span>Docker</span>
-        </p>
       </div>
 
       <div className={styles.heroVisual}>
@@ -52,7 +43,7 @@ function Hero() {
           <div className={styles.heroTechPanelList}>
             {profileItems.map((item) => (
               <span className={styles.heroTechPanelItem} key={item.label}>
-                <span className={styles.heroTechPanelMarker} aria-hidden="true">
+                <span className={item.markerClassName ?? styles.heroTechPanelMarker} aria-hidden="true">
                   <item.Icon />
                 </span>
                 {item.label}
