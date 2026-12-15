@@ -4,10 +4,11 @@ import { cardRevealVariants } from '../../ui/useCardReveal';
 import type { SkillGroup } from './skillGroups';
 import styles from './Skills.module.css';
 
-const categoryStyles = {
+const categoryStyles: Record<SkillGroup['category'], string> = {
   backend: styles.skillsCardBackend,
   frontend: styles.skillsCardFrontend,
   database: styles.skillsCardDatabase,
+  quality: styles.skillsCardQuality,
   tools: styles.skillsCardTools,
 };
 
