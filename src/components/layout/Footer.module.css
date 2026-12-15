@@ -1,4 +1,6 @@
 .footer {
+  max-width: var(--content-width);
+  margin-inline: auto;
   padding: 2rem;
   text-align: center;
   color: var(--text-secondary);

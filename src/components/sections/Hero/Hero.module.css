@@ -5,7 +5,7 @@
   grid-template-columns: minmax(0, 1.12fr) minmax(390px, 0.76fr);
   align-items: center;
   gap: clamp(1.25rem, 2.7vw, 3.4rem);
-  max-width: var(--hero-width);
+  max-width: var(--content-width);
   margin: 0 auto;
   padding-top: clamp(5.75rem, 8vw, 7.25rem);
   overflow: hidden;

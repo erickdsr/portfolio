@@ -14,8 +14,7 @@
   --radius-md: 16px;
 
   --content-width: 1280px;
-  --hero-width: 1440px;
-  --contact-width: 1000px;
+  --contact-width: 800px;
   --section-padding-block: clamp(4rem, 8vw, 6rem);
   --section-padding-inline: clamp(1rem, 4vw, 2rem);
   --section-scroll-offset: 80px;
