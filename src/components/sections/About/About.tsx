@@ -7,35 +7,36 @@ function About() {
   const cardReveal = useCardReveal();
 
   return (
-    <Section id="about" label="Sobre" title="Desenvolvedor com foco em soluções e resultado." emphasizeLabel>
+    <Section id="about" label="Sobre" title="Desenvolvimento com propósito." emphasizeLabel>
       <div className={styles.grid}>
         <motion.div className={styles.description} {...cardReveal}>
           <p>
-            Sou desenvolvedor Full Stack em formação, com foco em Java, Spring Boot, React e TypeScript. Tenho interesse em construir aplicações web bem estruturadas, com código limpo, organização em camadas, integração com banco de dados e boas práticas de desenvolvimento.
+            Sou desenvolvedor Full Stack e estudante de Análise e Desenvolvimento de Sistemas,
+            com foco na construção de aplicações web bem estruturadas, eficientes e de fácil manutenção.
           </p>
           <p>
-            Atualmente curso Análise e Desenvolvimento de Sistemas na UNIASSELVI e venho desenvolvendo projetos práticos para consolidar meus conhecimentos em Back-end, Front-end, APIs REST, autenticação, banco de dados, Docker e versionamento com Git.
+            Atualmente, atuo como estagiário na CWI Software, utilizando Java,
+            Spring Boot, Angular e TypeScript no desenvolvimento de aplicações.
           </p>
           <p>
-            Busco evoluir constantemente como desenvolvedor, criando soluções que resolvam problemas reais e entreguem uma boa experiência para o usuário.
+            Valorizo a qualidade de código, a arquitetura de software, o desenvolvimento colaborativo e a evolução contínua como profissional.
           </p>
         </motion.div>
 
         <div className={styles.highlights}>
           <motion.div className={styles.highlightCard} {...cardReveal}>
             <div className={styles.highlightCardHeader}>
-              <strong className={styles.highlightNumber}>+3</strong>
-              <h3>Projetos Desenvolvidos</h3>
+              <h3>Desenvolvimento Full Stack</h3>
             </div>
-            <p>Desenvolvimento de aplicações web, APIs REST e sistemas com foco em aprendizado, organização de código e resolução de problemas reais.</p>
+            <p>Desenvolvimento de aplicações web e APIs REST.</p>
           </motion.div>
           <motion.div className={styles.highlightCard} {...cardReveal}>
-            <h3>Qualidade & Arquitetura</h3>
-            <p>Código manutenível, modelagem eficiente de bancos de dados relacionais e compromisso com boas práticas de desenvolvimento (SOLID).</p>
+            <h3>Qualidade e Arquitetura</h3>
+            <p>Clean code, SOLID, DRY, YAGNI e boas práticas de desenvolvimento de software.</p>
           </motion.div>
           <motion.div className={styles.highlightCard} {...cardReveal}>
-            <h3>Full Stack</h3>
-            <p>Java, Spring Boot, React, TypeScript, JavaScript, PostgreSQL, MySQL, Docker, Git e GitHub.</p>
+            <h3>Desenvolvimento colaborativo</h3>
+            <p>Versionamento de código, rituais ágeis, comunicação e trabalho em equipe.</p>
           </motion.div>
         </div>
       </div>
