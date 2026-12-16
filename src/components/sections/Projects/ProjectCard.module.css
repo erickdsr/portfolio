@@ -125,8 +125,10 @@
 
 .repository:hover,
 .repository:focus-visible {
-  border-color: var(--border-interactive);
-  color: #7dd3fc;
+  translate: 0 -2px;
+  border-color: rgba(37, 99, 235, 0.45);
+  background: var(--card-bg-hover);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
 }
 
 .repository svg {
