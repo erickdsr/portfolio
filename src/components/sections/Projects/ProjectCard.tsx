@@ -1,12 +1,13 @@
 import { motion } from 'framer-motion';
 import { ExternalLink, Image } from 'lucide-react';
+import { FaGithub } from 'react-icons/fa';
 import { useCardReveal } from '../../ui/useCardReveal';
 import type { Project } from './projectData';
 import styles from './ProjectCard.module.css';
 
 function ProjectCard({ project }: { project: Project }) {
   const cardReveal = useCardReveal();
-  const { title, description, stack, skills, image, repositoryUrl } = project;
+  const { title, description, stack, skills, image, repositories = [] } = project;
 
   return (
     <motion.article className={styles.card} {...cardReveal}>
@@ -30,16 +31,23 @@ function ProjectCard({ project }: { project: Project }) {
           {skills.map((skill) => <li key={skill}>{skill}</li>)}
         </ul>
 
-        {repositoryUrl && (
-          <a
-            className={styles.repository}
-            href={repositoryUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Repositório de ${title} (abre em nova aba)`}
-          >
-            Repositório <ExternalLink aria-hidden="true" />
-          </a>
+        {repositories.length > 0 && (
+          <div className={styles.repositories}>
+            {repositories.map(({ label, url }) => (
+              <a
+                key={url}
+                className={styles.repository}
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${label} de ${title} (abre em nova aba)`}
+              >
+                <FaGithub aria-hidden="true" />
+                {label}
+                <ExternalLink aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         )}
       </div>
     </motion.article>
