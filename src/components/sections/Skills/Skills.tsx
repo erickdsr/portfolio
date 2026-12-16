@@ -19,7 +19,7 @@ function Skills() {
   const reduceMotion = useReducedMotion() ?? false;
 
   return (
-    <Section id="skills" label="Tecnologias" title="Skills & Ferramentas" className={styles.root}>
+    <Section id="skills" label="Tecnologias" title="Competências Técnicas" className={styles.root}>
       <motion.div
         className={styles.grid}
         variants={gridVariants}
