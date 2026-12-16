@@ -38,7 +38,6 @@ function Contact() {
       label="Contato"
       title="Vamos conversar?"
       className={styles.root}
-      emphasizeLabel
     >
       <p className={styles.intro}>
         Estou disponível para projetos freelancer, colaborações e trocar ideias sobre tecnologia.

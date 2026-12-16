@@ -7,11 +7,10 @@ type SectionProps = {
   title: string;
   children: ReactNode;
   className?: string;
-  emphasizeLabel?: boolean;
   tabIndex?: -1;
 };
 
-function Section({ id, label, title, children, className, emphasizeLabel, tabIndex }: SectionProps) {
+function Section({ id, label, title, children, className, tabIndex }: SectionProps) {
   const titleId = `${id}-title`;
 
   return (
@@ -22,7 +21,7 @@ function Section({ id, label, title, children, className, emphasizeLabel, tabInd
       tabIndex={tabIndex}
     >
       <div className={styles.heading}>
-        <p className={emphasizeLabel ? styles.emphasizedEyebrow : styles.eyebrow}>{label}</p>
+        <p className={styles.eyebrow}>{label}</p>
         <h2 id={titleId} className={styles.title}>{title}</h2>
       </div>
       {children}

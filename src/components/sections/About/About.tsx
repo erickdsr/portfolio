@@ -8,7 +8,7 @@ function About() {
   const cardReveal = useCardReveal();
 
   return (
-    <Section id="about" label="Sobre" title="Desenvolvimento com propósito." emphasizeLabel>
+    <Section id="about" label="Sobre" title="Desenvolvimento com propósito.">
       <div className={styles.grid}>
         <div className={styles.description}>
           <p>

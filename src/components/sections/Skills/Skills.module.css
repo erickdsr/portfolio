@@ -1,7 +1,4 @@
 .root {
-  --section-title-size: clamp(2rem, 3vw, 2.5rem);
-  --section-title-width: none;
-  --section-title-line-height: 1.1;
   position: relative;
   isolation: isolate;
 }

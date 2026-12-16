@@ -18,16 +18,10 @@
   font-size: 0.85rem;
 }
 
-.emphasizedEyebrow {
-  composes: eyebrow;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-}
-
 .title {
-  max-width: var(--section-title-width, 680px);
-  font-size: var(--section-title-size, clamp(2rem, 3vw, 3rem));
-  line-height: var(--section-title-line-height, 1.05);
+  max-width: none;
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  line-height: 1.1;
 }
 
 @media (max-width: 680px) {
@@ -41,7 +35,7 @@
 }
 
 @media (max-width: 420px) {
-  .eyebrow:not(.emphasizedEyebrow) {
+  .eyebrow {
     letter-spacing: 0.08em;
   }
 }
