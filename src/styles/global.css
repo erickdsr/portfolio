@@ -7,7 +7,7 @@
   --primary-hover: #1d4ed8;
   --text: #fafafa;
   --text-secondary: #a1a1aa;
-  --font-sans: Inter, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
 
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-interactive: rgba(125, 211, 252, 0.28);
