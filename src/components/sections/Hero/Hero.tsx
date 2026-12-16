@@ -14,7 +14,7 @@ function Hero() {
   return (
     <section id="home" className={styles.hero} aria-labelledby="home-title">
       <div className={styles.heroContent}>
-        <p className={sectionStyles.eyebrow}>Portfólio</p>
+        <p className={[sectionStyles.eyebrow, styles.portfolioLabel].join(' ')}>Portfólio</p>
         <h1 id="home-title">Erick Sousa</h1>
         <h2>Desenvolvedor Full Stack</h2>
         <p>
