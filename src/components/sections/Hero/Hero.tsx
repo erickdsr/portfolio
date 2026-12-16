@@ -29,7 +29,7 @@ function Hero() {
           </a>
           <a href="#projects" className={[styles.button, styles.buttonOutline].join(' ')}>
             <Eye size={16} aria-hidden="true" />
-            Ver Projetos
+            Ver projetos
           </a>
         </div>
       </div>
