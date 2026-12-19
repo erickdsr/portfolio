@@ -37,7 +37,7 @@ function About() {
               <Layers3 aria-hidden="true" />
               <h3>Qualidade e Arquitetura</h3>
             </div>
-            <p>Clean code, SOLID, DRY, YAGNI e boas práticas de desenvolvimento de software.</p>
+            <p>Clean code, SOLID, DRY, YAGNI, KISS e boas práticas de desenvolvimento de software.</p>
           </motion.div>
           <motion.div className={styles.highlightCard} {...cardReveal}>
             <div className={styles.highlightCardHeader}>
